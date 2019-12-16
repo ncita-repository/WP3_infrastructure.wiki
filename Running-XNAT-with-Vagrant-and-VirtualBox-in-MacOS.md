@@ -13,7 +13,9 @@ You need to have the following packages installed:
 There are essentially two steps needed for the installation. 
 
 First, git clone the xnat-vagrant repository: 
-```git clone --branch master https://bitbucket.org/xnatdev/xnat-vagrant.git```
+```
+git clone --branch master https://bitbucket.org/xnatdev/xnat-vagrant.git
+```
 this will clone the master branch. If instead you want the develop branch, you can replace _master_ with _develop_ . This will create a xnat-vagrant/ directory, in which you can find tools (gradlew) and directories. Inside xnat-vagrant/configs you find the different configurations you can set up in the next step. 
 
 Second, install/configure: 
