@@ -49,11 +49,11 @@ If you get a message like this:
 it probably means you need to start Tomcat internally and deploy XNAT war file (like in the full installation instructions). You can get inside by doing, from your configs/xnat-dev/ directory (check that it contains a file called Vagrantfile) ssh into vagrant:  
 ``` vagrant ssh ``` 
 
-- figure - 
+![](https://github.com/ncita-repository/WP3_infrastructure/blob/master/docs/images/vagrant-ssh.png)
 
 Here you are inside the Ubuntu VM, where you can see the XNAT directories:
 
--figure - 
+![](https://github.com/ncita-repository/WP3_infrastructure/blob/master/docs/images/vagrant-xnat.png)
 
 and operate the different commands if needed, as described in the full installation instructions. For example, to stop, start or restart Tomcat7 (in case of any failures) you can do:  
 ``` 
@@ -74,9 +74,10 @@ Now you need to stop and start again Tomcat7:
 service tomcat7 stop
 service tomcat7 start
 ```
-And now the VM's IP (e.g. ) should show the 
+With this the VM's IP (e.g. http://10.1.10.19/) should be accesible. 
+ 
 _Tip_ You can check that there is actually a ROOT directory with things now in /var/lib/tomcat7/webapps/. Remember also that you can check the log files in /data/xnat/home/logs (inside ```vagrant ssh```), for any debugging information or in case of errors. 
 
 Another useful tip to manage the VMs is to use directly VirtualBox. With its manager you can see the status of each VM, stop and start them, etc. Looks something like this: 
 
--figure- 
+![](https://github.com/ncita-repository/WP3_infrastructure/blob/master/docs/images/virtualbox.png)
