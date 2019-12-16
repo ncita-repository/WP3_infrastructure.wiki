@@ -53,7 +53,7 @@ it probably means you need to start Tomcat internally and deploy XNAT war file (
 
 Here you are inside the Ubuntu VM, where you can see the XNAT directories:
 
-![](https://github.com/ncita-repository/WP3_infrastructure/blob/master/docs/images/vagrant-xnat.png)
+<img src="https://github.com/ncita-repository/WP3_infrastructure/blob/master/docs/images/vagrant-xnat.png" width="300" height="200">
 
 and operate the different commands if needed, as described in the full installation instructions. For example, to stop, start or restart Tomcat7 (in case of any failures) you can do:  
 ``` 
