@@ -17,31 +17,32 @@ First, git clone the xnat-vagrant repository:
 this will clone the master branch. If instead you want the develop branch, you can replace _master_ with _develop_ . This will create a xnat-vagrant/ directory, in which you can find tools (gradlew) and directories. Inside xnat-vagrant/configs you find the different configurations you can set up in the next step. 
 
 Second, install/configure: 
-``` cd xnat-vagrant 
+``` 
+cd xnat-vagrant 
  ./run xnat setup
 ```
 This will run the default configuration for the xnat-release (stable, release version) in the /configs/. You can change it to for example xnat-dev (that will point to the configs/xnat-dev instead) as above or by doing: 
-``` cd xnat-vagrant/configs/xnat-dev
+``` 
+cd xnat-vagrant/configs/xnat-dev
 ./setup.sh
 ```
 After this, your VM should be ready. You should see some messages like this: 
-```     xnat-release: ===========================================================
+``` 
     xnat-release: Your VM's IP address is 10.1.1.17. 
     xnat-release: Your XNAT server will be available at: 
     xnat-release: http://10.1.1.17
-    xnat-release: ===========================================================
 ```
 By default, the VM's IP address will be 10.1.1.17. If the configuration was successful, you can now open this IP address (http://10.1.1.17) in any web browser (tested in Safari and Chrome). To change this IP and other configuration details, such as the administrator email address and SMTP protocol, you can make a copy of the yaml settings file, calling it local.yaml. This is (use your favourite text editor and edit accordingly)  
-``` cd configs/xnat-dev 
+``` 
+cd configs/xnat-dev 
 cp config.yaml local.yaml 
 emacs local.yaml
 ``` 
 If you get a message like this: 
-```     xnat-dev: ===========================================================
+``` 
     xnat-dev: VM is ready. Please deploy XNAT war and start Tomcat.
     xnat-dev: Afterwards, your XNAT server will be available at: 
     xnat-dev: http://10.1.10.19
-    xnat-dev: ===========================================================
 ```
 it probably means you need to start Tomcat internally and deploy XNAT war file (like in the full installation instructions). You can get inside by doing, from your configs/xnat-dev/ directory (check that it contains a file called Vagrantfile) ssh into vagrant:  
 ``` vagrant ssh ``` 
@@ -53,16 +54,26 @@ Here you are inside the Ubuntu VM, where you can see the XNAT directories:
 -figure - 
 
 and operate the different commands if needed, as described in the full installation instructions. For example, to stop, start or restart Tomcat7 (in case of any failures) you can do:  
-``` sudo -i 
-service tomcat7 status
-service tomcat7 stop
-service tomcat7 start 
+``` 
+sudo -i 
+service tomcat7 status 
 service tomcat7 restart
 ```
 
-If nothing happens when you write the VM's IP address in the browser (if its just blank), check /var/lib/tomcat7/webapps/, as it is probably empty.  
+If nothing happens when you write the VM's IP address in the browser (if its just blank), check /var/lib/tomcat7/webapps/, as it is probably empty. You can follow steps in the full installation to get a XNAT .war file and deploy it with Tomcat7. To do so (please change the XNAT version according to what you want to use, this is for the latest stable hot fix as of December 2019)
+```
+cd /var/lib/tomcat7/webapps/
+sudo wget https://api.bitbucket.org/2.0/repositories/xnatdev/xnat-web/downloads/xnat-web-1.7.5.6.war 
+mv xnat-web-1.7.5.6.war ROOT.war
+```
 
-_Tip_ remember also to check the log files in /data/xnat/home/logs (inside ```vagrant ssh```), for any debugging information. 
+Now you need to stop and start again Tomcat7:
+```
+service tomcat7 stop
+service tomcat7 start
+```
+And now the VM's IP (e.g. ) should show the 
+_Tip_ You can check that there is actually a ROOT directory with things now in /var/lib/tomcat7/webapps/. Remember also that you can check the log files in /data/xnat/home/logs (inside ```vagrant ssh```), for any debugging information or in case of errors. 
 
 Another useful tip to manage the VMs is to use directly VirtualBox. With its manager you can see the status of each VM, stop and start them, etc. Looks something like this: 
 
