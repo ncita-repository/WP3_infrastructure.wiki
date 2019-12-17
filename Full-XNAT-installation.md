@@ -1,7 +1,4 @@
-# **1.- XNAT INSTALLATION**  
-These are notes documenting the experience of installing XNAT, hints and tips of the journey.  
-
-**1.1 Full installation**  
+# **FULL XNAT INSTALLATION**  
 As described [here](https://wiki.xnat.org/documentation/getting-started-with-xnat/xnat-installation-guide)  
 
 * A - Debian  
