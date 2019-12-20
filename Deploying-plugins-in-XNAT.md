@@ -27,7 +27,10 @@ git checkout dev
 ./gradlew clean fatjar
 ```
 
-The deployed jar file will be in ```build/libs/``` for example ```build/libs/ohif-viewer-2.2.0-SNAPSHOT.jar```. Copy it to ```xnat/home/plugins``` e.g. ```cp build/libs/ohif-viewer-2.2.0-SNAPSHOT.jar /data/xnat/home/plugins/``` 
+The deployed jar file will be in ```build/libs/``` for example ```build/libs/ohif-viewer-2.2.0-SNAPSHOT.jar```. Copy it to ```xnat/home/plugins``` e.g. 
+```
+cp build/libs/ohif-viewer-2.2.0-SNAPSHOT.jar /data/xnat/home/plugins/
+``` 
 
 Re-start Tomcat7
 ``` 
