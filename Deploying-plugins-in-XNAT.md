@@ -33,4 +33,4 @@ Re-start Tomcat7
 ``` 
 (sudo) service tomcat7 start
 ```
-Now your XNAT should be ready with the new plugin. Open your url, e.g. http://10.1.10.19 (Note, it might take some time to load after re-starting Tomcat7).
+Now your XNAT should be ready with the new plugin. Open your url, e.g. http://10.1.10.17 (Note, it might take some time to load after re-starting Tomcat7).
