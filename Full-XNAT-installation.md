@@ -44,17 +44,20 @@ _Note_: You might find that only Tomcat 8 seems available with APT. Please notic
 _Note_: Installing it in this way makes things slightly different than expected (from documentation), still to be seen no problems arise later! Reason is there will be nothing in /var/lib or /usr/share and no _service tomcat7 start_ or _service tomcat7 stop_ is possible, instead you can use _sudo /opt/tomcat7/bin/startup.sh_ or _sudo /opt/tomcat7/bin/shutdown.sh_  
 Following documentation like for example [here](https://tecadmin.net/install-tomcat-7-on-ubuntu/), I installed it by downloading the tar.gz file from [this link](https://tomcat.apache.org/download-70.cgi)  
 Run:   
-```cd /opt/  
+```
+cd /opt/  
 sudo wget http://apache.mirrors.nublue.co.uk/tomcat/tomcat-7/v7.0.96/bin/apache-tomcat-7.0.96.tar.gz  
 sudo tar -zxvf apache-tomcat-7.0.96.tar.gz  
 sudo mv apache-tomcat-7.0.96 tomcat7  
 ```
 Configure:  
-```echo "export CATALINA_HOME="/opt/tomcat7"" >> ~/.bashrc  
+```
+echo "export CATALINA_HOME="/opt/tomcat7"" >> ~/.bashrc  
 source ~/.bashrc  
 ```
 Test:  
-```cd /opt/tomcat7/bin/  
+```
+cd /opt/tomcat7/bin/  
 sudo ./startup.sh  
 ```
 <img src="https://github.com/ncita-repository/WP3_infrastructure/blob/master/docs/images/tomcat_startup.png" width="500" height="100">  
@@ -65,7 +68,8 @@ _Tip_: make sure port 8080 is open!
 **XNAT**  
 
 Create XNAT folders   
-```sudo mkdir /data/  
+```
+sudo mkdir /data/  
 sudo mkdir /data/xnat  
 sudo mkdir /data/xnat/home  
 sudo mkdir /data/xnat/archive  
@@ -85,12 +89,14 @@ sudo su - postgres -c "createdb -O xnat xnat"
 sudo su - postgres -c "psql -c \"ALTER USER xnat WITH PASSWORD 'xnat'"" 
 ```
 Configure Tomcat to find /xnat/home   
-```CATALINA_OPTS="${CATALINA_OPTS} -Dxnat.home=/data/xnat/home"  
+```
+CATALINA_OPTS="${CATALINA_OPTS} -Dxnat.home=/data/xnat/home"  
 JAVA_OPTS="${JAVA_OPTS} -Dxnat.home=/data/xnat/home"  
 ```
 
 _Tip_: In my case, I learnt that my catalina/java environmental options get cleaned up every time I shutdown and start tomcat. The way to avoid this is to edit or create bin/setenv.sh. Mine is very simple to start with, it only contains:   
-``` #!/bin/bash                                                                                                                                                                                                                                     
+``` 
+#!/bin/bash                                                                                                                                                                                                                                     
 CATALINA_OPTS="${CATALINA_OPTS} -Dxnat.home=/data/xnat/home"
 JAVA_OPTS="${JAVA_OPTS} -Dxnat.home=/data/xnat/home"
  
@@ -99,11 +105,13 @@ JAVA_OPTS="${JAVA_OPTS} -Xms512m -Xmx512m"
 ```
 
 Get a WAR XNAT file in the Tomcat webapps folder. For example:   
-```cd /opt/tomcat7/webapps/  
+```
+cd /opt/tomcat7/webapps/  
 sudo wget https://api.bitbucket.org/2.0/repositories/xnatdev/xnat-web/downloads/xnat-web-1.7.5.6.war
 ```  
 Now if we move the xnat war file to ROOT.war, Tomcat will deploy this as the default website when re-started:   
-```sudo mv xnat-web-1.7.5.6.war ROOT.war  
+```
+sudo mv xnat-web-1.7.5.6.war ROOT.war  
 sudo ../bin/shutdown.sh  
 sudo ../bin/startup.sh
 ```  
@@ -120,13 +128,15 @@ If the above worked, you should be able to reach your XNAT now in a web browser 
 **Install the pipeline**  
 Instructions [here](https://wiki.xnat.org/documentation/getting-started-with-xnat/installing-the-pipeline-engine). _Note_: you can still access your XNAT without installing the pipeline, but you will see an error message on the top complaining about the pipeline path not found.   
 _Tip_: If you start in a distribution of Debian, etc. from scratch, you may need to install git, simply: _sudo apt install git_  
-```git clone https://www.github.com/nrgXnat/xnat-pipeline-engine.git (latest pipeline)  
+```
+git clone https://www.github.com/nrgXnat/xnat-pipeline-engine.git (latest pipeline)  
 mkdir /data/xnat/pipeline  
 cd xnat-pipeline-engine/  
 emacs -nw gradle.properties
 ```   
 Use your preferred text editor! and add the following:   
-```xnatUrl=http://http://128.232.224.142:8080/                                                                                   
+```
+xnatUrl=http://http://128.232.224.142:8080/                                                                                   
 siteName=XNAT
 adminEmail=les44@cam.ac.uk
 smtpServer=smtp.hermes.cam.ac.uk
