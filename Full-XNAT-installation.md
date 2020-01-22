@@ -54,7 +54,7 @@ Configure:
 source ~/.bashrc  
 ```
 Test:  
-```cd tomcat7/bin/  
+```cd /opt/tomcat7/bin/  
 sudo ./startup.sh  
 ```
 <img src="https://github.com/ncita-repository/WP3_infrastructure/blob/master/docs/images/tomcat_startup.png" width="500" height="100">  
@@ -79,9 +79,10 @@ sudo mkdir /data/xnat/home/plugins
 sudo mkdir /data/xnat/home/work  
 ```
 Configure PSQL, create user and database for xnat:  
-```sudo su - postgres -c "createuser -D xnat"    
+```
+sudo su - postgres -c "createuser -D xnat"    
 sudo su - postgres -c "createdb -O xnat xnat"    
-sudo su - postgres -c "psql -c \"ALTER USER xnat WITH PASSWORD 'xnat'"  
+sudo su - postgres -c "psql -c \"ALTER USER xnat WITH PASSWORD 'xnat'"" 
 ```
 Configure Tomcat to find /xnat/home   
 ```CATALINA_OPTS="${CATALINA_OPTS} -Dxnat.home=/data/xnat/home"  
