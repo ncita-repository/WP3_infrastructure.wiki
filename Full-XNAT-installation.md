@@ -87,6 +87,7 @@ cd /opt/tomcat7/bin/
 sudo ./startup.sh  
 ```
 <img src="https://github.com/ncita-repository/WP3_infrastructure/blob/master/docs/images/tomcat_startup.png" width="500" height="100">  
+
 This should make it possible to reach http://localhost:8080   
 _Tip_: make sure port 8080 is open!   
 <img src="https://github.com/ncita-repository/WP3_infrastructure/blob/master/docs/images/tomcat7.png" width="500" height="400">    
