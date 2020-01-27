@@ -201,7 +201,7 @@ When you login for the first time, you will be asked to change certain things (l
 <img src="https://github.com/ncita-repository/WP3_infrastructure/blob/master/docs/images/xnat1.png" width="500" height="300">  
 Make changes to the site setup, such as admin email, stmp, url. Then click on admin (top right, Logged in as: admin) and change email and password:  
 <img src="https://github.com/ncita-repository/WP3_infrastructure/blob/master/docs/images/xnat2.png" width="500" height="300">  
-_Tip_: Check you have a Mail User Agent install (e.g. exim4 and postfix) and this [post] (https://kifarunix.com/configure-postfix-to-use-gmail-smtp-on-ubuntu-18-04/) by Rick Herrick, XNAT team, in Google groups gives some tips.   
+_Tip_: You might need a Mail User Agent installed (e.g. exim4 and postfix) and this [post] (https://kifarunix.com/configure-postfix-to-use-gmail-smtp-on-ubuntu-18-04/) by Rick Herrick, XNAT team, in Google groups gives some tips.   
 Once you register, then log in as a user, create a new project, and try to upload some images, for example by downloading and using XNAT Upload Assistant.   
 <img src="https://github.com/ncita-repository/WP3_infrastructure/blob/master/docs/images/xnat3.png" width="500" height="300">   
 <img src="https://github.com/ncita-repository/WP3_infrastructure/blob/master/docs/images/xnat4.png" width="500" height="250">   
