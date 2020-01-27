@@ -62,6 +62,11 @@ sudo apt-get install tomcat7
 sudo systemctl stop tomcat7
 ```
 Add "TOMCAT7_USER=xnat" and "TOMCAT7_GROUP=radiology" to /etc/default/tomcat7 
+Make XNAT owner: 
+```
+sudo chown -RH --dereference xnat:radiology /var/lib/tomcat7/
+sudo chown --no-dereference xnat /var/lib/tomcat7/*
+```
 
 **Alternatively** Using tar.gz (following documentation like for example [here](https://tecadmin.net/install-tomcat-7-on-ubuntu/), I installed it by downloading the tar.gz file from [this link](https://tomcat.apache.org/download-70.cgi)):
 _Note_: Installing it in this way makes things slightly different than expected (from documentation), still to be seen no problems arise later! Reason is there will be nothing in /var/lib or /usr/share and no _service tomcat7 start_ or _service tomcat7 stop_ is possible, instead you can use _sudo /opt/tomcat7/bin/startup.sh_ or _sudo /opt/tomcat7/bin/shutdown.sh_  
@@ -75,11 +80,6 @@ Configure:
 ```
 echo "export CATALINA_HOME="/opt/tomcat7"" >> ~/.bashrc  
 source ~/.bashrc  
-```
-Make XNAT owner: 
-```
-sudo chown -RH --dereference xnat:radiology /var/lib/tomcat7/
-sudo chown --no-dereference xnat /var/lib/tomcat7/*
 ```
 Test:  
 ```
