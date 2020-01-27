@@ -15,6 +15,13 @@ XNAT | 1.7.5.6 | From .war
 _Tip_: lsb_release command prints out LSB (Linux Standard Base) and Distribution information. Example usage: 
 <img src="https://github.com/ncita-repository/WP3_infrastructure/blob/master/docs/images/lsb.png" width="350" height="100">
 
+**Important**
+User/group need to be defined, for example:
+```
+sudo groupadd radiology
+sudo useradd -c XNAT -g radiology -m xnat
+```
+Then change password (```sudo passwd XNAT```) and add to sudo-ers (edit /etc/group)
 *** **Install Prerequisites** ***   
 Note: Will be using APT (Advanced Packaging Tool) to install packages when possible   
 _Tip_: Always run ‘apt update’ to start with, to refresh the repository index (i.e. to be able to find latest packages and updates)   
@@ -41,9 +48,22 @@ If it all worked fine, now you should be able to check the version now.
 
 **- Tomcat 7**  
 _Note_: You might find that only Tomcat 8 seems available with APT. Please notice the XNAT team warning: <q>We have had some success running under Tomcat 8, but there are known issues with some combinations of different versions of the JDK and Tomcat 8 that we have not been able to fully pin down. Running under Tomcat 8 is possible but is at your own risk until we can fully test and quantify the issues on that platform.<q> In my case, I run into troubles with Tomcat 8 when I first tried (it might have been my fault, but to ping it down is still to be done). So this is how I finally installed Tomcat 7. 
+
+**Recommended**, you can add these lines to /etc/apt/sources.list
+```
+deb http://archive.ubuntu.com/ubuntu/ xenial main
+deb http://archive.ubuntu.com/ubuntu/ xenial universe
+```
+Then:
+```
+sudo apt-get update
+sudo apt-get install tomcat7
+sudo systemctl stop tomcat7
+```
+Add "TOMCAT7_USER=xnat" and "TOMCAT7_GROUP=radiology" to /etc/default/tomcat7 
+
+**Alternatively** Using tar.gz (following documentation like for example [here](https://tecadmin.net/install-tomcat-7-on-ubuntu/), I installed it by downloading the tar.gz file from [this link](https://tomcat.apache.org/download-70.cgi)):
 _Note_: Installing it in this way makes things slightly different than expected (from documentation), still to be seen no problems arise later! Reason is there will be nothing in /var/lib or /usr/share and no _service tomcat7 start_ or _service tomcat7 stop_ is possible, instead you can use _sudo /opt/tomcat7/bin/startup.sh_ or _sudo /opt/tomcat7/bin/shutdown.sh_  
-Following documentation like for example [here](https://tecadmin.net/install-tomcat-7-on-ubuntu/), I installed it by downloading the tar.gz file from [this link](https://tomcat.apache.org/download-70.cgi)  
-Run:   
 ```
 cd /opt/  
 sudo wget http://apache.mirrors.nublue.co.uk/tomcat/tomcat-7/v7.0.96/bin/apache-tomcat-7.0.96.tar.gz  
@@ -54,6 +74,11 @@ Configure:
 ```
 echo "export CATALINA_HOME="/opt/tomcat7"" >> ~/.bashrc  
 source ~/.bashrc  
+```
+Make XNAT owner: 
+```
+sudo chown -RH --dereference xnat:radiology /var/lib/tomcat7/
+sudo chown --no-dereference xnat /var/lib/tomcat7/*
 ```
 Test:  
 ```
@@ -81,6 +106,7 @@ sudo mkdir /data/xnat/home/config
 sudo mkdir /data/xnat/home/logs  
 sudo mkdir /data/xnat/home/plugins  
 sudo mkdir /data/xnat/home/work  
+sudo chown -R xnat:radiology /data/
 ```
 Configure PSQL, create user and database for xnat:  
 ```
@@ -88,13 +114,13 @@ sudo su - postgres -c "createuser -D xnat"
 sudo su - postgres -c "createdb -O xnat xnat"    
 sudo su - postgres -c "psql -c \"ALTER USER xnat WITH PASSWORD 'xnat'"" 
 ```
-Configure Tomcat to find /xnat/home   
+Configure Tomcat to find /xnat/home, editing /etc/default/tomcat7 
 ```
 CATALINA_OPTS="${CATALINA_OPTS} -Dxnat.home=/data/xnat/home"  
 JAVA_OPTS="${JAVA_OPTS} -Dxnat.home=/data/xnat/home"  
 ```
 
-_Tip_: In my case, I learnt that my catalina/java environmental options get cleaned up every time I shutdown and start tomcat. The way to avoid this is to edit or create bin/setenv.sh. Mine is very simple to start with, it only contains:   
+_Tip_: In the alternative way for Tomcat7, I learnt that my catalina/java environmental options get cleaned up every time I shutdown and start tomcat. The way to avoid this is to edit or create bin/setenv.sh. Mine was very simple to start with, it only contains:   
 ``` 
 #!/bin/bash                                                                                                                                                                                                                                     
 CATALINA_OPTS="${CATALINA_OPTS} -Dxnat.home=/data/xnat/home"
@@ -150,6 +176,20 @@ _Tip_: gradlew needs to create directories and copy files, so you might need to 
 _Note_: Making xnat as user owner of the different folders, e.g. _chown -R xnat:xnat /data_ fails for me, however it doesnt seem to be mandatory as the rest of the installation works fine.  
 
 
+
+**OPTIONAL: CHRONY**
+For XNAT running in a VM, you might need chrony to avoid time differences in the VM clock when it is restarted. Following thread in XNAT_discussion group [here](https://groups.google.com/forum/#!searchin/xnat_discussion/session$20timeout%7Csort:date/xnat_discussion/4k73efu-8eo/lUxnefLuDAAJ):
+```
+	sudo apt-get install chrony
+	sudo systemctl stop chrony.service
+	sudo mv /etc/chrony/chrony.conf /etc/chrony/chrony.conf.bak
+	sudo wget -O /etc/chrony/chrony.conf https://bitbucket.org/rherrick/xnat-vagrant/raw/09295f0527a26981efec3fb8b570dc37b1f8531f/templates/chrony.conf.tmpl
+	sudo systemctl start chrony.service
+	sudo timedatectl set-timezone Europe/London
+	sudo systemctl stop chrony.service
+	sudo chronyd -q
+	sudo systemctl start chrony.service
+```
 
 # **2.- XNAT CONFIGURATION**  
 
