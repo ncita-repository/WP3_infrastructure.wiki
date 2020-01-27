@@ -21,7 +21,8 @@ User/group need to be defined, for example:
 sudo groupadd radiology
 sudo useradd -c XNAT -g radiology -m xnat
 ```
-Then change password (```sudo passwd XNAT```) and add to sudo-ers (edit /etc/group)
+Then change password (sudo passwd XNAT) and add to sudo-ers (edit /etc/group)
+
 *** **Install Prerequisites** ***   
 Note: Will be using APT (Advanced Packaging Tool) to install packages when possible   
 _Tip_: Always run ‘apt update’ to start with, to refresh the repository index (i.e. to be able to find latest packages and updates)   
