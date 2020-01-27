@@ -165,10 +165,10 @@ emacs -nw gradle.properties
 ```   
 Use your preferred text editor! and add the following:   
 ```
-xnatUrl=http://http://128.232.224.142:8080/                                                                                   
+xnatUrl=http://localhost:8080
 siteName=XNAT
-adminEmail=les44@cam.ac.uk
-smtpServer=smtp.hermes.cam.ac.uk
+adminEmail=your_email
+smtpServer=smtp_server
 destination=/data/xnat/pipeline
 ```
 Then do 
