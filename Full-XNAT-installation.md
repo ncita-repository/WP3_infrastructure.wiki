@@ -149,6 +149,7 @@ _Hint_: the most likely thing to happen is that you need to increase the memory!
 _Tip_: Dont forget to create the xnat-conf.properties file! (like default version of [this file](https://wiki.xnat.org/documentation/files/28049512/31097236/1/1474655936338/xnat-conf.properties))   
 _Tip_: For newer versions of XNAT, use git clone (you might run into problems if you try through api.bitbucket.org):  
 _git clone git@bitbucket.org:xnatdemo/demo_war.git_ or _git clone https://bitbucket.org/xnatdemo/demo_war.git_  should get the latest 1.7.6 at the time of writing.  
+
 If the above worked, you should be able to reach your XNAT now in a web browser (I have tested Safari and Chrome) Should look like this, and have admin/admin login keys to start with. _Note_: the first time it might take a while to load in the web browser, as Tomcat is deploying it for the first time.   
 <img src="https://github.com/ncita-repository/WP3_infrastructure/blob/master/docs/images/xnat.png" width="500" height="300">
 
