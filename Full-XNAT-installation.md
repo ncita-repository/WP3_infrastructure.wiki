@@ -209,7 +209,7 @@ Once you register, then log in as a user, create a new project, and try to uploa
 **IMPORTANT - Check that you have either Apache 2 HTTPD or NGINX installed and configured (see Step by Step instructions in this repository, inside docs/ ** 
 
 **OPTIONAL: TLS Certificate with Let's Encrypt**
-Following: 
+Following: https://certbot.eff.org/lets-encrypt/ubuntubionic-nginx.html
 ```
 sudo apt-get update
 sudo apt-get install software-properties-common
