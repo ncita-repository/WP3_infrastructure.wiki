@@ -206,6 +206,28 @@ Once you register, then log in as a user, create a new project, and try to uploa
 <img src="https://github.com/ncita-repository/WP3_infrastructure/blob/master/docs/images/xnat3.png" width="500" height="300">   
 <img src="https://github.com/ncita-repository/WP3_infrastructure/blob/master/docs/images/xnat4.png" width="500" height="250">   
 
+**IMPORTANT - Check that you have either Apache 2 HTTPD or NGINX installed and configured (see Step by Step instructions in this repository, inside docs/ ** 
+
+**OPTIONAL: TLS Certificate with Let's Encrypt**
+Following: 
+```
+sudo apt-get update
+sudo apt-get install software-properties-common
+sudo add-apt-repository universe
+sudo add-apt-repository ppa:certbot/certbot
+sudo apt-get update
+sudo apt-get install certbot python-certbot-nginx
+sudo emacs -nw /etc/nginx/sites-available/xnat
+```
+Add inside the server{} block:
+```
+        		server_name ncita.xnat.radiology.medschl.cam.ac.uk;
+```
+And then run certbot to get a certificate:			 
+```
+	sudo certbot --nginx
+```
+NOTE: With Let's Encrypt the certificate needs to be renewed every 90 days. 
 
 # **3.- USEFUL LINKS AND REFERENCES**  
 Google groups forum (xnat_discussion) where people ask questions to the xnat team and community: https://groups.google.com/forum/#!forum/xnat_discussion    
